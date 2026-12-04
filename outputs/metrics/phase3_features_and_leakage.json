@@ -1,0 +1,69 @@
+{
+  "rationale": {
+    "charge_per_tenure": {
+      "formula": "total_charges / tenure_months",
+      "rationale": "Estimates historical average monthly spend; smooths single-month billing noise."
+    },
+    "charge_spike_ratio": {
+      "formula": "monthly_charges / (total_charges / tenure_months)",
+      "rationale": "Measures current bill relative to historical monthly average to capture sudden price hikes or billing shocks."
+    },
+    "net_monthly_charge": {
+      "formula": "monthly_charges * (1 - discount_pct / 100)",
+      "rationale": "Captures effective post-discount out-of-pocket monthly cost burden."
+    },
+    "payment_risk_index": {
+      "formula": "late_payments_last_12m + 1 * (payment_method == 'Electronic check')",
+      "rationale": "Combines delinquency history with high-friction non-autopay/electronic-check billing."
+    },
+    "complaint_intensity": {
+      "formula": "complaints_last_12m / min(tenure_months, 12)",
+      "rationale": "Normalizes complaint frequency by active months in the trailing 12-month window."
+    },
+    "service_friction_index": {
+      "formula": "complaints_last_12m * (10 - satisfaction_score)",
+      "rationale": "Interaction capturing compounding churn risk when high complaints coincide with low satisfaction."
+    },
+    "usage_per_dollar": {
+      "formula": "monthly_usage_gb / monthly_charges",
+      "rationale": "Measures data utilization per dollar spent; captures heavy-usage congestion/value mismatch."
+    },
+    "high_delinquency_flag": {
+      "formula": "1 if late_payments_last_12m >= 2 else 0",
+      "rationale": "Encodes the EDA-observed step-jump in churn (~92.8%-93.0%) once late payments reach 2+."
+    },
+    "support_coverage_count": {
+      "formula": "(support_plan == 'Yes') + (tech_support == 'Yes')",
+      "rationale": "Counts active support protections (0, 1, or 2) available to resolve service issues."
+    },
+    "is_month_to_month_fiber": {
+      "formula": "1 if (contract_type == 'Month-to-month' and internet_service == 'Fiber optic') else 0",
+      "rationale": "Captures the highest-risk EDA segment (93.8% churn) combining zero contract lock-in with Fiber optic."
+    }
+  },
+  "leakage_verification": {
+    "target_excluded": true,
+    "id_excluded": true,
+    "target_permutation_max_abs_diff": 0.0,
+    "single_row_batch_max_abs_diff": 0.0,
+    "engineered_feature_count": 10,
+    "single_feature_roc_auc": {
+      "charge_per_tenure": 0.5611,
+      "charge_spike_ratio": 0.5448,
+      "net_monthly_charge": 0.5648,
+      "payment_risk_index": 0.5612,
+      "complaint_intensity": 0.5425,
+      "service_friction_index": 0.5578,
+      "usage_per_dollar": 0.7782,
+      "high_delinquency_flag": 0.5543,
+      "support_coverage_count": 0.5057,
+      "is_month_to_month_fiber": 0.5988
+    },
+    "max_single_feature_auc": 0.7782,
+    "leakage_free_passed": true,
+    "preprocessed_matrix_shape": [
+      1200,
+      57
+    ]
+  }
+}

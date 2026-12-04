@@ -1,0 +1,61 @@
+{
+  "spearman_with_churn": {
+    "age": -0.0004,
+    "tenure_months": -0.0479,
+    "monthly_charges": 0.0717,
+    "total_charges": 0.0022,
+    "complaints_last_12m": 0.0515,
+    "late_payments_last_12m": 0.0817,
+    "satisfaction_score": -0.1127,
+    "monthly_usage_gb": 0.42,
+    "discount_pct": -0.0212,
+    "senior_citizen": -0.0054,
+    "missing_feature_count": 0.0156
+  },
+  "usage_nonlinear_bins": [
+    {
+      "bin": "(0, 40]",
+      "count": 276,
+      "churn_rate": 0.6014
+    },
+    {
+      "bin": "(40, 70]",
+      "count": 347,
+      "churn_rate": 0.8732
+    },
+    {
+      "bin": "(70, 100]",
+      "count": 362,
+      "churn_rate": 0.9945
+    },
+    {
+      "bin": "(100, 500]",
+      "count": 179,
+      "churn_rate": 0.9888
+    }
+  ],
+  "contract_churn": {
+    "Month-to-month": {
+      "count": 708,
+      "mean": 0.9124
+    },
+    "One year": {
+      "count": 303,
+      "mean": 0.7921
+    },
+    "Two year": {
+      "count": 189,
+      "mean": 0.7937
+    }
+  },
+  "figures_generated": [
+    "fig01_target_and_missingness.png",
+    "fig02_categorical_churn_drivers.png",
+    "fig03_tenure_charges_distributions.png",
+    "fig04_usage_nonlinear_churn.png",
+    "fig05_satisfaction_complaints_late_payments.png",
+    "fig06_interaction_heatmaps.png",
+    "fig07_correlation_and_unusual_cases.png",
+    "fig08_regional_and_demographic_check.png"
+  ]
+}

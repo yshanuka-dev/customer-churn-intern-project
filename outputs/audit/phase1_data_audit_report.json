@@ -1,0 +1,272 @@
+{
+  "shape": {
+    "rows": 1200,
+    "columns": 20
+  },
+  "dtypes": {
+    "customer_id": "str",
+    "age": "int64",
+    "tenure_months": "int64",
+    "contract_type": "str",
+    "internet_service": "str",
+    "region": "str",
+    "monthly_charges": "float64",
+    "total_charges": "float64",
+    "payment_method": "str",
+    "paperless_billing": "str",
+    "dependents": "str",
+    "support_plan": "str",
+    "tech_support": "str",
+    "complaints_last_12m": "int64",
+    "late_payments_last_12m": "int64",
+    "satisfaction_score": "float64",
+    "monthly_usage_gb": "float64",
+    "discount_pct": "float64",
+    "senior_citizen": "int64",
+    "churn": "int64"
+  },
+  "missing_summary": {
+    "monthly_charges": {
+      "missing_count": 30,
+      "missing_pct": 2.5
+    },
+    "total_charges": {
+      "missing_count": 24,
+      "missing_pct": 2.0
+    },
+    "satisfaction_score": {
+      "missing_count": 48,
+      "missing_pct": 4.0
+    },
+    "monthly_usage_gb": {
+      "missing_count": 36,
+      "missing_pct": 3.0
+    }
+  },
+  "row_missing_distribution": {
+    "0": 1068,
+    "1": 126,
+    "2": 6
+  },
+  "target_distribution": {
+    "counts": {
+      "1": 1036,
+      "0": 164
+    },
+    "proportions": {
+      "1": 0.8633,
+      "0": 0.1367
+    }
+  },
+  "domain_checks": {
+    "duplicate_rows": 0,
+    "duplicate_customer_id": 0,
+    "age_out_of_range_18_100": 0,
+    "tenure_months_le_0": 0,
+    "monthly_charges_le_0": 0,
+    "total_charges_le_0": 0,
+    "satisfaction_out_of_0_10": 0,
+    "monthly_usage_gb_lt_0": 0,
+    "discount_pct_out_of_0_100": 0
+  },
+  "consistency_checks": {
+    "senior_citizen_1_with_age_lt_60": 143,
+    "senior_citizen_0_with_age_ge_65": 170,
+    "internet_no_with_usage_gt_0": 147,
+    "internet_no_with_tech_support_yes": 56
+  },
+  "iqr_outliers": {
+    "age": {
+      "outlier_count": 0,
+      "lower_bound": -11.5,
+      "upper_bound": 104.5,
+      "min": 18.0,
+      "max": 75.0
+    },
+    "tenure_months": {
+      "outlier_count": 0,
+      "lower_bound": -36.0,
+      "upper_bound": 108.0,
+      "min": 1.0,
+      "max": 72.0
+    },
+    "monthly_charges": {
+      "outlier_count": 12,
+      "lower_bound": 5.62,
+      "upper_bound": 135.82,
+      "min": 20.0,
+      "max": 235.01
+    },
+    "total_charges": {
+      "outlier_count": 14,
+      "lower_bound": -2829.97,
+      "upper_bound": 7701.22,
+      "min": 22.73,
+      "max": 8853.76
+    },
+    "complaints_last_12m": {
+      "outlier_count": 41,
+      "lower_bound": -1.5,
+      "upper_bound": 2.5,
+      "min": 0.0,
+      "max": 5.0
+    },
+    "late_payments_last_12m": {
+      "outlier_count": 57,
+      "lower_bound": -1.5,
+      "upper_bound": 2.5,
+      "min": 0.0,
+      "max": 4.0
+    },
+    "satisfaction_score": {
+      "outlier_count": 4,
+      "lower_bound": 2.0,
+      "upper_bound": 11.6,
+      "min": 1.0,
+      "max": 10.0
+    },
+    "monthly_usage_gb": {
+      "outlier_count": 5,
+      "lower_bound": -31.05,
+      "upper_bound": 161.55,
+      "min": 2.0,
+      "max": 466.9
+    },
+    "discount_pct": {
+      "outlier_count": 2,
+      "lower_bound": -11.6,
+      "upper_bound": 28.87,
+      "min": 0.0,
+      "max": 32.89
+    }
+  },
+  "billing_ratio_summary": {
+    "count": 1147,
+    "mean": 0.9966,
+    "median": 1.0016,
+    "min": 0.2414,
+    "max": 1.1498,
+    "anomalous_lt_0_5_count": 5,
+    "anomalous_rows": [
+      {
+        "customer_id": "CUST100023",
+        "tenure_months": 70,
+        "monthly_charges": 185.81,
+        "total_charges": 4627.17,
+        "churn": 0,
+        "charge_ratio": 0.3558
+      },
+      {
+        "customer_id": "CUST100361",
+        "tenure_months": 21,
+        "monthly_charges": 217.83,
+        "total_charges": 1397.02,
+        "churn": 0,
+        "charge_ratio": 0.3054
+      },
+      {
+        "customer_id": "CUST100605",
+        "tenure_months": 10,
+        "monthly_charges": 193.06,
+        "total_charges": 473.68,
+        "churn": 1,
+        "charge_ratio": 0.2454
+      },
+      {
+        "customer_id": "CUST100636",
+        "tenure_months": 10,
+        "monthly_charges": 235.01,
+        "total_charges": 567.41,
+        "churn": 1,
+        "charge_ratio": 0.2414
+      },
+      {
+        "customer_id": "CUST100651",
+        "tenure_months": 6,
+        "monthly_charges": 203.65,
+        "total_charges": 439.24,
+        "churn": 1,
+        "charge_ratio": 0.3595
+      }
+    ]
+  },
+  "extreme_usage_gt_300gb": [
+    {
+      "customer_id": "CUST100425",
+      "tenure_months": 40,
+      "monthly_charges": 48.36,
+      "monthly_usage_gb": 353.3,
+      "internet_service": "Fiber optic",
+      "churn": 1
+    },
+    {
+      "customer_id": "CUST100588",
+      "tenure_months": 8,
+      "monthly_charges": 57.15,
+      "monthly_usage_gb": 443.3,
+      "internet_service": "DSL",
+      "churn": 1
+    },
+    {
+      "customer_id": "CUST100675",
+      "tenure_months": 30,
+      "monthly_charges": 107.48,
+      "monthly_usage_gb": 466.9,
+      "internet_service": "Fiber optic",
+      "churn": 1
+    },
+    {
+      "customer_id": "CUST100685",
+      "tenure_months": 45,
+      "monthly_charges": 62.77,
+      "monthly_usage_gb": 451.3,
+      "internet_service": "DSL",
+      "churn": 1
+    }
+  ],
+  "categorical_levels": {
+    "contract_type": {
+      "Month-to-month": 708,
+      "One year": 303,
+      "Two year": 189
+    },
+    "internet_service": {
+      "Fiber optic": 621,
+      "DSL": 430,
+      "No": 149
+    },
+    "region": {
+      "Western": 147,
+      "Central": 144,
+      "Northern": 138,
+      "Eastern": 136,
+      "Southern": 136,
+      "Uva": 130,
+      "North Central": 126,
+      "Sabaragamuwa": 125,
+      "North Western": 118
+    },
+    "payment_method": {
+      "Electronic check": 392,
+      "Credit card": 346,
+      "Bank transfer": 303,
+      "Mailed check": 159
+    },
+    "paperless_billing": {
+      "Yes": 784,
+      "No": 416
+    },
+    "dependents": {
+      "No": 840,
+      "Yes": 360
+    },
+    "support_plan": {
+      "No": 691,
+      "Yes": 509
+    },
+    "tech_support": {
+      "No": 726,
+      "Yes": 474
+    }
+  }
+}

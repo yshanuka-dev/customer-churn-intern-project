@@ -1,0 +1,417 @@
+{
+  "explainability": {
+    "top_15_shap": [
+      {
+        "feature": "monthly_usage_gb",
+        "mean_abs_shap": 1.402400016784668
+      },
+      {
+        "feature": "satisfaction_score",
+        "mean_abs_shap": 0.31540000438690186
+      },
+      {
+        "feature": "contract_type_Month-to-month",
+        "mean_abs_shap": 0.2883000075817108
+      },
+      {
+        "feature": "usage_per_dollar",
+        "mean_abs_shap": 0.18400000035762787
+      },
+      {
+        "feature": "net_monthly_charge",
+        "mean_abs_shap": 0.1624000072479248
+      },
+      {
+        "feature": "is_month_to_month_fiber",
+        "mean_abs_shap": 0.12280000001192093
+      },
+      {
+        "feature": "charge_spike_ratio",
+        "mean_abs_shap": 0.11900000274181366
+      },
+      {
+        "feature": "tenure_months",
+        "mean_abs_shap": 0.10189999639987946
+      },
+      {
+        "feature": "age",
+        "mean_abs_shap": 0.09690000116825104
+      },
+      {
+        "feature": "service_friction_index",
+        "mean_abs_shap": 0.0940999984741211
+      },
+      {
+        "feature": "charge_per_tenure",
+        "mean_abs_shap": 0.09080000221729279
+      },
+      {
+        "feature": "monthly_charges",
+        "mean_abs_shap": 0.050700001418590546
+      },
+      {
+        "feature": "discount_pct",
+        "mean_abs_shap": 0.04919999837875366
+      },
+      {
+        "feature": "payment_risk_index",
+        "mean_abs_shap": 0.048900000751018524
+      },
+      {
+        "feature": "late_payments_last_12m",
+        "mean_abs_shap": 0.03759999945759773
+      }
+    ],
+    "top_12_permutation": [
+      {
+        "feature": "monthly_usage_gb",
+        "importance_mean": 0.3456,
+        "importance_std": 0.0373
+      },
+      {
+        "feature": "contract_type",
+        "importance_mean": 0.0351,
+        "importance_std": 0.0141
+      },
+      {
+        "feature": "satisfaction_score",
+        "importance_mean": 0.0291,
+        "importance_std": 0.0099
+      },
+      {
+        "feature": "tenure_months",
+        "importance_mean": 0.0155,
+        "importance_std": 0.0048
+      },
+      {
+        "feature": "monthly_charges",
+        "importance_mean": 0.0134,
+        "importance_std": 0.0085
+      },
+      {
+        "feature": "total_charges",
+        "importance_mean": 0.008,
+        "importance_std": 0.0047
+      },
+      {
+        "feature": "late_payments_last_12m",
+        "importance_mean": 0.0063,
+        "importance_std": 0.0027
+      },
+      {
+        "feature": "internet_service",
+        "importance_mean": 0.0048,
+        "importance_std": 0.0043
+      },
+      {
+        "feature": "region",
+        "importance_mean": 0.0019,
+        "importance_std": 0.0019
+      },
+      {
+        "feature": "complaints_last_12m",
+        "importance_mean": 0.0017,
+        "importance_std": 0.0033
+      },
+      {
+        "feature": "support_plan",
+        "importance_mean": 0.0017,
+        "importance_std": 0.0009
+      },
+      {
+        "feature": "payment_method",
+        "importance_mean": 0.0016,
+        "importance_std": 0.0013
+      }
+    ],
+    "local_customer_explanations": [
+      {
+        "case_label": "High-Risk Churned Customer",
+        "customer_id": "CUST101045",
+        "predicted_prob": 0.9944,
+        "actual_churn": 1,
+        "base_value_log_odds": 1.8273,
+        "top_drivers": [
+          {
+            "feature": "monthly_usage_gb",
+            "shap_value": 2.5363
+          },
+          {
+            "feature": "usage_per_dollar",
+            "shap_value": 0.3017
+          },
+          {
+            "feature": "contract_type_Month-to-month",
+            "shap_value": -0.2066
+          },
+          {
+            "feature": "satisfaction_score",
+            "shap_value": 0.1984
+          },
+          {
+            "feature": "net_monthly_charge",
+            "shap_value": 0.1547
+          },
+          {
+            "feature": "charge_spike_ratio",
+            "shap_value": 0.1312
+          }
+        ],
+        "profile_snapshot": {
+          "tenure_months": 52,
+          "contract_type": "One year",
+          "internet_service": "Fiber optic",
+          "monthly_charges": 86.66,
+          "payment_method": "Electronic check",
+          "complaints_last_12m": 0,
+          "late_payments_last_12m": 0,
+          "satisfaction_score": 6.7,
+          "monthly_usage_gb": 125.2
+        }
+      },
+      {
+        "case_label": "Borderline Risk Customer",
+        "customer_id": "CUST100980",
+        "predicted_prob": 0.6776,
+        "actual_churn": 0,
+        "base_value_log_odds": 1.8273,
+        "top_drivers": [
+          {
+            "feature": "monthly_usage_gb",
+            "shap_value": -1.8586
+          },
+          {
+            "feature": "satisfaction_score",
+            "shap_value": 0.454
+          },
+          {
+            "feature": "contract_type_Month-to-month",
+            "shap_value": 0.3097
+          },
+          {
+            "feature": "net_monthly_charge",
+            "shap_value": 0.2163
+          },
+          {
+            "feature": "usage_per_dollar",
+            "shap_value": -0.2049
+          },
+          {
+            "feature": "is_month_to_month_fiber",
+            "shap_value": -0.1331
+          }
+        ],
+        "profile_snapshot": {
+          "tenure_months": 33,
+          "contract_type": "Month-to-month",
+          "internet_service": "DSL",
+          "monthly_charges": 81.46,
+          "payment_method": "Credit card",
+          "complaints_last_12m": 0,
+          "late_payments_last_12m": 1,
+          "satisfaction_score": 5.7,
+          "monthly_usage_gb": 2.0
+        }
+      },
+      {
+        "case_label": "Low-Risk Retained Customer",
+        "customer_id": "CUST101087",
+        "predicted_prob": 0.2009,
+        "actual_churn": 0,
+        "base_value_log_odds": 1.8273,
+        "top_drivers": [
+          {
+            "feature": "monthly_usage_gb",
+            "shap_value": -1.8496
+          },
+          {
+            "feature": "satisfaction_score",
+            "shap_value": -0.58
+          },
+          {
+            "feature": "contract_type_Month-to-month",
+            "shap_value": -0.2773
+          },
+          {
+            "feature": "net_monthly_charge",
+            "shap_value": -0.2281
+          },
+          {
+            "feature": "charge_spike_ratio",
+            "shap_value": 0.2214
+          },
+          {
+            "feature": "is_month_to_month_fiber",
+            "shap_value": -0.1657
+          }
+        ],
+        "profile_snapshot": {
+          "tenure_months": 66,
+          "contract_type": "Two year",
+          "internet_service": "Fiber optic",
+          "monthly_charges": 47.12,
+          "payment_method": "Electronic check",
+          "complaints_last_12m": 2,
+          "late_payments_last_12m": 0,
+          "satisfaction_score": 9.9,
+          "monthly_usage_gb": 22.2
+        }
+      }
+    ]
+  },
+  "retention_simulation": {
+    "test_cohort_size": 240,
+    "test_total_churners": 207,
+    "test_base_churn_rate": 0.8625,
+    "top20_customers_contacted": 48,
+    "top20_cutoff_prob": 0.9901,
+    "top20_churners_captured": 48,
+    "top20_precision": 1.0,
+    "top20_capture_recall": 0.2319,
+    "random20_expected_churners": 41.4,
+    "random20_mc_mean": 41.37,
+    "random20_mc_std": 2.1,
+    "lift_at_20pct": 1.1594,
+    "extra_churners_captured_vs_random": 6.6,
+    "assumptions": {
+      "contact_cost_per_customer_usd": 20.0,
+      "retained_customer_value_usd": 400.0,
+      "baseline_save_rate": 0.25
+    },
+    "model_roi_at_25pct_save": {
+      "expected_customers_saved": 12.0,
+      "gross_retained_value_usd": 4800.0,
+      "outreach_cost_usd": 960.0,
+      "net_benefit_usd": 3840.0,
+      "roi_pct": 400.0
+    },
+    "random_roi_at_25pct_save": {
+      "expected_customers_saved": 10.35,
+      "gross_retained_value_usd": 4140.0,
+      "outreach_cost_usd": 960.0,
+      "net_benefit_usd": 3180.0,
+      "roi_pct": 331.3
+    },
+    "incremental_net_benefit_vs_random_usd": 660.0,
+    "save_rate_sensitivity": [
+      {
+        "save_rate": 0.1,
+        "model_net_benefit_usd": 960.0,
+        "random_net_benefit_usd": 696.0,
+        "incremental_net_gain_usd": 264.0
+      },
+      {
+        "save_rate": 0.15,
+        "model_net_benefit_usd": 1920.0,
+        "random_net_benefit_usd": 1524.0,
+        "incremental_net_gain_usd": 396.0
+      },
+      {
+        "save_rate": 0.2,
+        "model_net_benefit_usd": 2880.0,
+        "random_net_benefit_usd": 2352.0,
+        "incremental_net_gain_usd": 528.0
+      },
+      {
+        "save_rate": 0.25,
+        "model_net_benefit_usd": 3840.0,
+        "random_net_benefit_usd": 3180.0,
+        "incremental_net_gain_usd": 660.0
+      },
+      {
+        "save_rate": 0.3,
+        "model_net_benefit_usd": 4800.0,
+        "random_net_benefit_usd": 4008.0,
+        "incremental_net_gain_usd": 792.0
+      },
+      {
+        "save_rate": 0.35,
+        "model_net_benefit_usd": 5760.0,
+        "random_net_benefit_usd": 4836.0,
+        "incremental_net_gain_usd": 924.0
+      }
+    ],
+    "decile_lift_table": [
+      {
+        "population_pct": 10,
+        "customers_contacted": 24,
+        "churners_captured": 24,
+        "capture_rate_pct": 11.59,
+        "precision_pct": 100.0,
+        "lift": 1.159
+      },
+      {
+        "population_pct": 20,
+        "customers_contacted": 48,
+        "churners_captured": 48,
+        "capture_rate_pct": 23.19,
+        "precision_pct": 100.0,
+        "lift": 1.159
+      },
+      {
+        "population_pct": 30,
+        "customers_contacted": 72,
+        "churners_captured": 72,
+        "capture_rate_pct": 34.78,
+        "precision_pct": 100.0,
+        "lift": 1.159
+      },
+      {
+        "population_pct": 40,
+        "customers_contacted": 96,
+        "churners_captured": 96,
+        "capture_rate_pct": 46.38,
+        "precision_pct": 100.0,
+        "lift": 1.159
+      },
+      {
+        "population_pct": 50,
+        "customers_contacted": 120,
+        "churners_captured": 119,
+        "capture_rate_pct": 57.49,
+        "precision_pct": 99.17,
+        "lift": 1.15
+      },
+      {
+        "population_pct": 60,
+        "customers_contacted": 144,
+        "churners_captured": 143,
+        "capture_rate_pct": 69.08,
+        "precision_pct": 99.31,
+        "lift": 1.151
+      },
+      {
+        "population_pct": 70,
+        "customers_contacted": 168,
+        "churners_captured": 166,
+        "capture_rate_pct": 80.19,
+        "precision_pct": 98.81,
+        "lift": 1.146
+      },
+      {
+        "population_pct": 80,
+        "customers_contacted": 192,
+        "churners_captured": 186,
+        "capture_rate_pct": 89.86,
+        "precision_pct": 96.88,
+        "lift": 1.123
+      },
+      {
+        "population_pct": 90,
+        "customers_contacted": 216,
+        "churners_captured": 196,
+        "capture_rate_pct": 94.69,
+        "precision_pct": 90.74,
+        "lift": 1.052
+      },
+      {
+        "population_pct": 100,
+        "customers_contacted": 240,
+        "churners_captured": 207,
+        "capture_rate_pct": 100.0,
+        "precision_pct": 86.25,
+        "lift": 1.0
+      }
+    ]
+  }
+}
