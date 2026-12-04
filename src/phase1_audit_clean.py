@@ -18,7 +18,7 @@ import pandas as pd
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 RAW_DATA_PATH = ROOT_DIR / "data" / "raw" / "customer_churn_advanced_dataset.csv"
-CLEAN_DATA_PATH = ROOT_DIR / "02_cleaned_dataset.csv"
+CLEAN_DATA_PATH = ROOT_DIR / "data" / "processed" / "02_cleaned_dataset.csv"
 OUTPUTS_DIR = ROOT_DIR / "outputs" / "audit"
 
 ID_COL = "customer_id"

@@ -26,8 +26,8 @@ from sklearn.model_selection import train_test_split
 from src.phase1_audit_clean import ID_COL, TARGET_COL
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-CLEAN_DATA_PATH = ROOT_DIR / "02_cleaned_dataset.csv"
-MODEL_ARTIFACT_PATH = ROOT_DIR / "03_model_artifact.joblib"
+CLEAN_DATA_PATH = ROOT_DIR / "data" / "processed" / "02_cleaned_dataset.csv"
+MODEL_ARTIFACT_PATH = ROOT_DIR / "outputs" / "models" / "03_model_artifact.joblib"
 FIGURES_DIR = ROOT_DIR / "outputs" / "figures"
 METRICS_DIR = ROOT_DIR / "outputs" / "metrics"
 AUDIT_DIR = ROOT_DIR / "outputs" / "audit"

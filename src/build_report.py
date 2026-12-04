@@ -23,7 +23,7 @@ from reportlab.platypus import (
 )
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-REPORT_PATH = ROOT_DIR / "04_business_report.pdf"
+REPORT_PATH = ROOT_DIR / "reports" / "04_business_report.pdf"
 FIGURES_DIR = ROOT_DIR / "outputs" / "figures"
 METRICS_DIR = ROOT_DIR / "outputs" / "metrics"
 AUDIT_DIR = ROOT_DIR / "outputs" / "audit"

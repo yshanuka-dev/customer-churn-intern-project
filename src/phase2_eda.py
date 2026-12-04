@@ -19,7 +19,7 @@ import pandas as pd
 import seaborn as sns
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-CLEAN_DATA_PATH = ROOT_DIR / "02_cleaned_dataset.csv"
+CLEAN_DATA_PATH = ROOT_DIR / "data" / "processed" / "02_cleaned_dataset.csv"
 FIGURES_DIR = ROOT_DIR / "outputs" / "figures"
 AUDIT_DIR = ROOT_DIR / "outputs" / "audit"
 METRICS_DIR = ROOT_DIR / "outputs" / "metrics"

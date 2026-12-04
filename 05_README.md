@@ -5,15 +5,15 @@ This project delivers an end-to-end, leakage-free machine learning solution for 
 
 ---
 
-## Supervisor Deliverables (Project Root)
+## Supervisor Deliverables & Locations
 
-| Deliverable | Description |
-|---|---|
-| `01_data_science_notebook.ipynb` | Complete executable Jupyter notebook covering audit, EDA, feature engineering, CV modeling, imbalance handling, calibration, robustness, SHAP explainability, and retention simulation. |
-| `02_cleaned_dataset.csv` | Standardized `1,200 x 21` dataset with zero silent row deletions and deterministic `missing_feature_count` audit flag. |
-| `03_model_artifact.joblib` | Saved end-to-end `scikit-learn` `Pipeline` (`ChurnFeatureEngineer` -> `ColumnTransformer` -> tuned `XGBClassifier`). |
-| `04_business_report.pdf` | 6-page executive business report detailing findings, model rationale, top-20% simulation, and retention recommendations. |
-| `05_README.md` | This setup, assumptions, reproducibility, and execution guide. |
+| Deliverable | Path | Description |
+|---|---|---|
+| `01_data_science_notebook.ipynb` | `notebooks/01_data_science_notebook.ipynb` | Complete executable Jupyter notebook covering audit, EDA, feature engineering, CV modeling, imbalance handling, calibration, robustness, SHAP explainability, and retention simulation. |
+| `02_cleaned_dataset.csv` | `data/processed/02_cleaned_dataset.csv` | Standardized `1,200 x 21` dataset with zero silent row deletions and deterministic `missing_feature_count` audit flag. |
+| `03_model_artifact.joblib` | `outputs/models/03_model_artifact.joblib` | Saved end-to-end `scikit-learn` `Pipeline` (`ChurnFeatureEngineer` -> `ColumnTransformer` -> tuned `XGBClassifier`). |
+| `04_business_report.pdf` | `reports/04_business_report.pdf` | 6-page executive business report detailing findings, model rationale, top-20% simulation, and retention recommendations. |
+| `05_README.md` | `05_README.md` | This setup, assumptions, reproducibility, and execution guide. |
 
 ---
 
@@ -21,30 +21,35 @@ This project delivers an end-to-end, leakage-free machine learning solution for 
 
 ```text
 works/
-├── 01_data_science_notebook.ipynb    # Deliverable 1
-├── 02_cleaned_dataset.csv            # Deliverable 2
-├── 03_model_artifact.joblib          # Deliverable 3
-├── 04_business_report.pdf            # Deliverable 4
-├── 05_README.md                      # Deliverable 5
+├── 05_README.md                      # Deliverable 5 (Project guide)
 ├── requirements.txt                  # Pinned & verified Python dependencies
 ├── .gitignore
-├── data/raw/
-│   └── customer_churn_advanced_dataset.csv
+├── data/
+│   ├── raw/
+│   │   └── customer_churn_advanced_dataset.csv
+│   └── processed/
+│       └── 02_cleaned_dataset.csv    # Deliverable 2
 ├── docs/
-│   └── DS 01.pdf
-├── src/
-│   ├── __init__.py
-│   ├── phase1_audit_clean.py
-│   ├── phase2_eda.py
-│   ├── phase3_features.py
-│   ├── phase4_modeling.py
-│   ├── phase5_explainability_simulation.py
-│   ├── build_notebook.py
-│   └── build_report.py
-└── outputs/
-    ├── audit/                        # Markdown & JSON audit summaries
-    ├── figures/                      # High-DPI visualizations (fig01–fig13)
-    └── metrics/                      # Leakage, CV, test, SHAP & ROI metrics JSONs
+│   └── DS 01.pdf                     # Project specification
+├── notebooks/
+│   └── 01_data_science_notebook.ipynb # Deliverable 1
+├── outputs/
+│   ├── audit/                        # Markdown & JSON audit summaries
+│   ├── figures/                      # High-DPI visualizations (fig01–fig13)
+│   ├── metrics/                      # Leakage, CV, test, SHAP & ROI metrics JSONs
+│   └── models/
+│       └── 03_model_artifact.joblib  # Deliverable 3
+├── reports/
+│   └── 04_business_report.pdf        # Deliverable 4
+└── src/
+    ├── __init__.py
+    ├── phase1_audit_clean.py
+    ├── phase2_eda.py
+    ├── phase3_features.py
+    ├── phase4_modeling.py
+    ├── phase5_explainability_simulation.py
+    ├── build_notebook.py
+    └── build_report.py
 ```
 
 ---
@@ -78,7 +83,7 @@ Run all phases sequentially from the project root:
 .\.venv\Scripts\python.exe -m src.phase4_modeling
 .\.venv\Scripts\python.exe -m src.phase5_explainability_simulation
 .\.venv\Scripts\python.exe -m src.build_notebook
-.\.venv\Scripts\python.exe -m jupyter nbconvert --to notebook --execute --inplace 01_data_science_notebook.ipynb
+.\.venv\Scripts\python.exe -m jupyter nbconvert --to notebook --execute --inplace notebooks/01_data_science_notebook.ipynb
 .\.venv\Scripts\python.exe -m src.build_report
 ```
 
@@ -86,7 +91,7 @@ Run all phases sequentially from the project root:
 
 ## Key Modeling & Business Assumptions
 
-1. **Identifier & Leakage Controls**: `customer_id` is excluded from modeling features; raw `NaN` values are preserved in `02_cleaned_dataset.csv` so `SimpleImputer(strategy='median', add_indicator=True)` fits strictly inside training/CV folds.
+1. **Identifier & Leakage Controls**: `customer_id` is excluded from modeling features; raw `NaN` values are preserved in `data/processed/02_cleaned_dataset.csv` so `SimpleImputer(strategy='median', add_indicator=True)` fits strictly inside training/CV folds.
 2. **No Silent Deletions**: All `1,200` observations (including `5` extreme charge spikes and `4` extreme usage anomalies) are retained and verified via outlier-sensitivity testing.
 3. **Class Imbalance**: `churn = 1` represents `86.33%` (`1,036` vs. `164` retained, `6.32:1` ratio). Accuracy alone is insufficient; model selection prioritizes `ROC-AUC`, `PR-AUC`, and calibrated `Brier` score, with an operating threshold of `0.68` (or probability-ranked top-20% capacity cutoff `0.9901`) rather than `0.50`.
 4. **Retention Simulation Assumptions (Hypothetical)**:

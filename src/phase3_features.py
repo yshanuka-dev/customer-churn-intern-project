@@ -33,7 +33,7 @@ from src.phase1_audit_clean import (
 )
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-CLEAN_DATA_PATH = ROOT_DIR / "02_cleaned_dataset.csv"
+CLEAN_DATA_PATH = ROOT_DIR / "data" / "processed" / "02_cleaned_dataset.csv"
 AUDIT_DIR = ROOT_DIR / "outputs" / "audit"
 METRICS_DIR = ROOT_DIR / "outputs" / "metrics"
 

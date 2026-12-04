@@ -10,7 +10,7 @@ from pathlib import Path
 import nbformat as nbf
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-NOTEBOOK_PATH = ROOT_DIR / "01_data_science_notebook.ipynb"
+NOTEBOOK_PATH = ROOT_DIR / "notebooks" / "01_data_science_notebook.ipynb"
 
 
 def md_cell(text: str):
@@ -31,7 +31,7 @@ def build_notebook() -> None:
 **Objective**: Build a reproducible, leakage-free machine learning pipeline to rank customers by churn risk, explain individual and global drivers, and optimize retention outreach under a strict **top-20% contact capacity** constraint.
 
 **Sections Covered**:
-- **A. Data Audit & Preparation** (`data/raw/customer_churn_advanced_dataset.csv` -> `02_cleaned_dataset.csv`)
+- **A. Data Audit & Preparation** (`data/raw/customer_churn_advanced_dataset.csv` -> `data/processed/02_cleaned_dataset.csv`)
 - **B. Exploratory Data Analysis (EDA)** (nonlinearities, interactions, anomalies, 8 visualizations)
 - **C. Feature Engineering & Leakage Verification** (`ChurnFeatureEngineer`, 10 domain features)
 - **D. Modeling & Hyperparameter Tuning** (5 model families, 5-fold Stratified CV, untouched 20% test set)
@@ -44,8 +44,16 @@ def build_notebook() -> None:
         code_cell(
             """
 import json
+import os
 import platform
+import sys
 from pathlib import Path
+
+ROOT_DIR = Path.cwd().parent if Path.cwd().name == "notebooks" else Path.cwd()
+os.chdir(ROOT_DIR)
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
 import joblib
 import numpy as np
 import pandas as pd
@@ -72,9 +80,9 @@ print(f"xgboost={xgboost.__version__}, lightgbm={lightgbm.__version__}, shap={sh
 ## A. Data Audit & Preparation
 
 We audit the raw dataset (`1,200` rows x `20` columns) for dtypes, missingness, duplicates, range validity, cross-field consistency, outliers, and target imbalance. All cleaning decisions are documented in `src/phase1_audit_clean.py`:
-1. **Zero silent deletions**: All `1,200` rows are preserved in `02_cleaned_dataset.csv`.
+1. **Zero silent deletions**: All `1,200` rows are preserved in `data/processed/02_cleaned_dataset.csv`.
 2. **`customer_id` excluded**: Treated strictly as an identifier, never as a predictive feature.
-3. **Leakage-free imputation**: Raw `NaN` values are preserved in `02_cleaned_dataset.csv` with a deterministic `missing_feature_count` flag; median/mode imputation (`SimpleImputer(..., add_indicator=True)`) is fit strictly inside CV training folds.
+3. **Leakage-free imputation**: Raw `NaN` values are preserved in `data/processed/02_cleaned_dataset.csv` with a deterministic `missing_feature_count` flag; median/mode imputation (`SimpleImputer(..., add_indicator=True)`) is fit strictly inside CV training folds.
 """
         ),
         code_cell(
@@ -83,7 +91,7 @@ from src.phase1_audit_clean import audit_dataset, clean_dataset, build_preproces
 
 raw_df = pd.read_csv("data/raw/customer_churn_advanced_dataset.csv")
 audit = audit_dataset(raw_df)
-cleaned_df = pd.read_csv("02_cleaned_dataset.csv")
+cleaned_df = pd.read_csv("data/processed/02_cleaned_dataset.csv")
 
 print("Raw shape:", raw_df.shape, "| Cleaned shape:", cleaned_df.shape)
 print("Duplicate rows:", audit["domain_checks"]["duplicate_rows"], "| Duplicate IDs:", audit["domain_checks"]["duplicate_customer_id"])
@@ -175,7 +183,7 @@ th_df = pd.DataFrame(m_res["threshold_sweep_oof"])[
 ]
 display(th_df)
 
-print("=== 5. Untouched Test Set Evaluation (Final Artifact: 03_model_artifact.joblib) ===")
+print("=== 5. Untouched Test Set Evaluation (Final Artifact: outputs/models/03_model_artifact.joblib) ===")
 final_test_summary = pd.DataFrame({
     "Default (0.50)": m_res["test_evaluation"]["final_artifact_at_0_50"],
     "CV Macro-F1 Optimal (0.68)": m_res["test_evaluation"]["final_artifact_at_macro_f1_th"],
@@ -194,7 +202,7 @@ display(Image(filename="outputs/figures/fig10_calibration_confusion_robustness.p
             """
 ## F. Model Explainability (Global + 3 Individual Customers)
 
-We verify the saved pipeline `03_model_artifact.joblib` using **TreeSHAP** and **test-set Permutation Importance** (`outputs/figures/fig11` & `fig12`), while explicitly distinguishing **predictive association** from **causal intervention**.
+We verify the saved pipeline `outputs/models/03_model_artifact.joblib` using **TreeSHAP** and **test-set Permutation Importance** (`outputs/figures/fig11` & `fig12`), while explicitly distinguishing **predictive association** from **causal intervention**.
 """
         ),
         code_cell(
