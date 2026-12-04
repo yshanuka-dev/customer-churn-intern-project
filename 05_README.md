@@ -100,3 +100,12 @@ Run all phases sequentially from the project root:
    - Retained-customer value (annual net LTV): **`$400`** per saved churner.
    - Baseline intervention save rate: **`25%`** (with sensitivity checked across `10%–35%`).
 5. **Association vs. Causation**: SHAP and permutation importance quantify predictive association only; intervention efficacy should be validated via controlled A/B holdout testing prior to full rollout.
+
+---
+
+## Output Descriptions & Key Results
+
+- **`outputs/audit/`**: Markdown and JSON logs for Phase 1 data quality (`phase1_data_audit_summary.md`), Phase 2 EDA (`phase2_eda_summary.md`), Phase 3 feature & leakage verification (`phase3_feature_engineering_summary.md`), and Phase 5 actions (`phase5_insights_and_actions.md`).
+- **`outputs/figures/`**: 13 figures covering target imbalance & missingness (`fig01`), EDA drivers & interactions (`fig02`–`fig08`), model ROC/PR & threshold behavior (`fig09`), calibration & CV stability (`fig10`), global & local SHAP (`fig11`–`fig12`), and top-20% retention lift/ROI (`fig13`).
+- **`outputs/metrics/`**: Machine-readable JSON results (`phase2_eda_stats.json`, `phase3_features_and_leakage.json`, `phase4_model_results.json`, `phase5_explainability_and_simulation.json`).
+- **Key Verified Results**: Selected `XGBoost` pipeline achieves `0.8875 ± 0.0210` 5-fold CV ROC-AUC and `0.9190` test ROC-AUC (`0.9868` PR-AUC, `0.0827` Brier); top-20% targeting (`48` of `240` test customers) captures `48/48` actual churners (`100.0%` precision, `1.16x` lift) vs. `41.4` random (`+$660` incremental net benefit at a `25%` save rate).
